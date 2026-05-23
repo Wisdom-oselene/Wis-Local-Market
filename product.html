@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Exchange — WisMarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pt-5">
+
+    <div id="loader">
+        <div class="spinner-neon"></div>
+    </div>
+    <div id="canvas-container"></div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-wismarket fixed-top px-3 scrolled">
+        <div class="container-fluid">
+            <a class="navbar-brand text-neon fw-extrabold fs-3" href="index.html">WisMarket</a>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link text-main" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-main active fw-bold text-neon"
+                            href="product.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link text-main" href="about.html">About Developer</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <ul class="navbar-nav d-flex flex-row align-items-center gap-2 m-0" id="navbar-auth-zone"></ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Catalog Space Frame Container -->
+    <main class="container py-5 my-4">
+        <div class="row m-0 align-items-end mb-5 justify-content-between g-3">
+            <div class="col-md-5 p-0">
+                <h1 class="display-5 fw-black text-main">Global Registry</h1>
+                <p class="text-muted-custom m-0">Query, verify, and filter through all verified system asset listings in
+                    real time.</p>
+            </div>
+            <!-- Interactive Live Processing Filter Control Elements UI -->
+            <div class="col-md-6 p-0">
+                <div class="row g-2 m-0">
+                    <div class="col-sm-7 p-0 pe-sm-2">
+                        <input type="text" id="market-search-input"
+                            class="form-control bg-dark border-glass text-main p-3 rounded-3"
+                            placeholder="Search catalog items...">
+                    </div>
+                    <div class="col-sm-5 p-0">
+                        <select id="market-sort-select"
+                            class="form-select bg-dark border-glass text-main p-3 rounded-3">
+                            <option value="default">Default Matrix Ordering</option>
+                            <option value="price-low">Valuation: Low to High</option>
+                            <option value="price-high">Valuation: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row m-0" id="market-products-grid">
+            <!-- Populated via products.js module system runtime loops -->
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="function.js"></script>
+    <script src="animation.js"></script>
+    <script src="products.js"></script>
+    <script>AOS.init({ duration: 800, once: true });</script>
+</body>
+
+</html>

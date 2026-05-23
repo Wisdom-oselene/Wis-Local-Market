@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Grid — WisMarket</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pt-5">
+
+    <div id="loader">
+        <div class="spinner-neon"></div>
+    </div>
+    <div id="canvas-container"></div>
+
+    <!-- Persistent Global Navbar Fragment Hook -->
+    <nav class="navbar navbar-expand-lg navbar-wismarket fixed-top px-3 scrolled">
+        <div class="container-fluid">
+            <a class="navbar-brand text-neon fw-extrabold fs-3" href="index.html">WisMarket</a>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link text-main" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-main" href="product.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link text-main" href="about.html">About Developer</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <ul class="navbar-nav d-flex flex-row align-items-center gap-2 m-0" id="navbar-auth-zone"></ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Internal Panel Grid Workspace -->
+    <main class="container py-5 my-4">
+        <div class="row m-0 align-items-center mb-5 justify-content-between">
+            <div class="col-md-6 p-0">
+                <h1 class="display-5 fw-black text-main">Merchant Terminal</h1>
+                <p class="text-muted-custom m-0">Oversee and update system assets, analytical metrics, and inventory
+                    distribution nodes.</p>
+            </div>
+            <div class="col-md-4 p-0 text-md-end mt-3 mt-md-0">
+                <button class="btn btn-neon px-4 py-2" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                    <i class="fas fa-plus-circle me-2"></i>Provision Asset Item
+                </button>
+            </div>
+        </div>
+
+        <!-- Simulated Charts Dashboard Row -->
+        <div class="row m-0 g-4 mb-5">
+            <div class="col-lg-8 p-0 pe-lg-3">
+                <div class="glass-panel border-glass p-4 h-100">
+                    <h5 class="fw-bold text-main mb-4"><i class="fas fa-chart-line text-neon me-2"></i>Simulated Volume
+                        Growth Vector</h5>
+                    <canvas id="analyticsChart" style="max-height: 280px;"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4 p-0">
+                <div class="glass-panel border-glass p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="fw-bold text-main mb-3"><i class="fas fa-wallet text-neon me-2"></i>Ledger Volume
+                        </h5>
+                        <h2 class="display-6 fw-extrabold text-neon mb-1">$14,204.50</h2>
+                        <span class="small text-success"><i class="fas fa-level-up-alt me-1"></i>+24.8% Session Shift
+                            Velocity</span>
+                    </div>
+                    <div class="border-top border-glass pt-3 mt-3">
+                        <div class="d-flex justify-content-between text-muted-custom small mb-2"><span>Views
+                                Captured</span><span class="text-main fw-bold">4.8k</span></div>
+                        <div class="d-flex justify-content-between text-muted-custom small"><span>Conversion
+                                Factor</span><span class="text-main fw-bold">3.14%</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory List Subsection Matrix -->
+        <h4 class="fw-bold text-main mb-4"><i class="fas fa-boxes text-neon me-2"></i>Current Stock Registries</h4>
+        <div class="row m-0 g-4" id="dashboard-inventory-cards-target">
+            <!-- Programmatic dynamic structural item generation targets -->
+        </div>
+    </main>
+
+    <!-- Asset Provisioning Form Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-panel border-glass text-main">
+                <form id="form-dashboard-add-product">
+                    <div class="modal-header border-glass">
+                        <h5 class="modal-title fw-bold">Provision New Asset Array</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label small text-muted-custom">Asset Asset Title</label>
+                            <input type="text" id="dash-p-title" class="form-control bg-dark border-glass text-main p-2"
+                                required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label small text-muted-custom">Valuation Unit ($)</label>
+                                <input type="number" step="0.01" id="dash-p-price"
+                                    class="form-control bg-dark border-glass text-main p-2" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small text-muted-custom">Image Web Reference URL</label>
+                                <input type="url" id="dash-p-image"
+                                    class="form-control bg-dark border-glass text-main p-2" placeholder="https://...">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted-custom">Functional Specifications Meta
+                                Description</label>
+                            <textarea id="dash-p-desc" class="form-control bg-dark border-glass text-main p-2" rows="3"
+                                required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-glass">
+                        <button type="button" class="btn btn-secondary border-glass text-main btn-sm"
+                            data-bs-dismiss="modal">Abort</button>
+                        <button type="submit" class="btn btn-neon btn-sm px-4">Inject Asset Block</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="function.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Inline specialized dashboard validation engine logic scripts runtime environment
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuthGate();
+            initDashboardCoreAnalytics();
+            renderDashboardInventoryItems();
+
+            // Register item submission event listeners
+            document.getElementById('form-dashboard-add-product').addEventListener('submit', handleProductInjectionFormSubmit);
+        });
+
+        function initDashboardCoreAnalytics() {
+            const ctx = document.getElementById('analyticsChart');
+            if (!ctx) return;
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Phase Alpha', 'Phase Beta', 'Phase Gamma', 'Phase Delta', 'Phase Epsilon', 'Phase Zeta'],
+                    datasets: [{
+                        label: 'Gross Activity Index',
+                        data: [1200, 1900, 3200, 5000, 4200, 7300],
+                        borderColor: '#00f0ff',
+                        backgroundColor: 'rgba(0, 240, 255, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, clicks: { color: '#9d99b3' } },
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, clicks: { color: '#9d99b3' } }
+                    }
+                }
+            });
+        }
+
+        function renderDashboardInventoryItems() {
+            const box = document.getElementById('dashboard-inventory-cards-target');
+            if (!box) return;
+            const prods = WisApp.getStorage('products') || [];
+            const sessionUser = WisApp.getCurrentUser();
+
+            // Filter out items owned by standard fallback user if custom session created
+            const myItems = prods.filter(p => p.seller === sessionUser.username);
+
+            if (myItems.length === 0) {
+                box.innerHTML = `<div class="col-12 text-center text-muted-custom my-4"><p class="small">No active commercial objects registered to your public merchant sign. Add one above.</p></div>`;
+                return;
+            }
+
+            box.innerHTML = myItems.map(item => `
+                <div class="col-md-4">
+                    <div class="card glass-panel text-main border-glass p-3 h-100">
+                        <img src="${item.image || 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=300&q=80'}" class="rounded mb-3" style="height:140px; object-fit:cover;">
+                        <h6 class="fw-bold text-main mb-1">${item.title}</h6>
+                        <span class="text-neon d-block mb-2">$${parseFloat(item.price).toFixed(2)}</span>
+                        <p class="small text-muted-custom text-truncate-2 mb-3">${item.desc}</p>
+                        <button class="btn btn-outline-danger btn-sm w-100 mt-auto" onclick="actionDeleteInventoryItem('${item.id}')"><i class="fas fa-trash me-2"></i>Purge Asset</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleProductInjectionFormSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('dash-p-title').value.trim();
+            const price = parseFloat(document.getElementById('dash-p-price').value);
+            const image = document.getElementById('dash-p-image').value.trim();
+            const desc = document.getElementById('dash-p-desc').value.trim();
+            const user = WisApp.getCurrentUser();
+
+            const items = WisApp.getStorage('products') || [];
+            const newObj = {
+                id: 'prod_' + Date.now(),
+                title, price, image, desc,
+                seller: user.username,
+                rating: 5.0, likes: 0, views: 1
+            };
+
+            items.unshift(newObj);
+            WisApp.setStorage('products', items);
+            WisApp.showToast('Item successfully appended to network grid nodes.');
+
+            // Clean interface modal frames state
+            document.getElementById('form-dashboard-add-product').reset();
+            bootstrap.Modal.getInstance(document.getElementById('addProductModal'))?.hide();
+            renderDashboardInventoryItems();
+        }
+
+        window.actionDeleteInventoryItem = function (id) {
+            let items = WisApp.getStorage('products') || [];
+            items = items.filter(i => i.id !== id);
+            WisApp.setStorage('products', items);
+            WisApp.showToast('Asset object tracking removed from global cluster.', 'info');
+            renderDashboardInventoryItems();
+        }
+    </script>
+</body>
+
+</html>
